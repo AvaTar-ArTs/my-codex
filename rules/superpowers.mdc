@@ -1,0 +1,41 @@
+---
+description: Obra Superpowers bridge for Codex. Use this when the task touches the active `.codex` skill surface, the `sp-*` workflow chain, or the bridge between live Codex runtime and `/Users/steven/my-supremepowers`.
+alwaysApply: true
+---
+
+# Superpowers (Codex bridge)
+
+## Where the skills live
+
+The live Codex skill surface is `~/.codex/skills/<skill-name>/SKILL.md`.
+
+When a task matches a skill description, read and follow that `SKILL.md` first.
+
+The upstream behavior source for shared logic, workflow structure, and naming patterns is `/Users/steven/my-supremepowers`.
+
+## Default workflow for new work
+
+1. `sp-brainstorming` to refine intent, options, and design.
+2. `sp-writing-plans` to split the work into bite-sized tasks.
+3. `sp-test-driven-development` for code-level changes.
+4. `sp-executing-plans` or `subagent-driven-development` to run the plan.
+5. `sp-requesting-code-review`, `sp-receiving-code-review`, and `sp-verification-before-completion` as the work matures.
+6. `finishing-a-development-branch` when the change is ready to land or hand off.
+
+For parallel work, prefer `dispatching-parallel-agents` and `subagent-driven-development`.
+For debugging, prefer `sp-systematic-debugging`.
+For authoring or evolving skills, prefer `sp-writing-skills` and `skill-creator-advanced`.
+
+## Codex / upstream bridge
+
+- Keep the live runtime in `~/.codex`.
+- Use `/Users/steven/my-supremepowers` as the upstream source for shared workflow logic.
+- Do not treat reference-only material as active runtime configuration until it has been promoted.
+- Keep credentials, caches, logs, and session artifacts out of the active skill surface.
+
+## Practical loader rule
+
+- If a workflow decision belongs in the live Codex runtime, update the `.codex` skill or doc that owns it.
+- If the behavior should also exist upstream, adapt it in `my-supremepowers` and then propagate it back into Codex on purpose.
+- If the task is only about naming or host rendering, preserve the contract and translate the surface instead of inventing new behavior.
+

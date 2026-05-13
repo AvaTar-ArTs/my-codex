@@ -1,0 +1,55 @@
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# IDE/Editor configuration files
+.vscode/
+.idea/
+
+# Log files
+*.log
+log/
+
+# Temporary files and directories
+*.tmp
+tmp/
+.tmp/
+
+# Cache directories
+cache/
+models_cache.json
+
+# Database files
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# Backup files
+*.bak
+*.swp
+config.toml.backup-*
+
+# Session and history data
+sessions/
+history.jsonl
+external_agent_session_imports.json
+
+# Authentication and sensitive configuration
+auth.json
+.personality_migration
+installation_id
+
+# Large generated files or data dumps
+*.csv
+all_scan.csv
+enriched-integration.csv
+integration-all_scan.csv
+
+# Ignored directories from previous steps
+archives/
+.tmp/plugins/
+memories/
+vendor_imports/skills/
+
+# Other potentially ignored directories
+shell_snapshots/

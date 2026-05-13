@@ -1,0 +1,14 @@
+# Self-Management Plugin ## Description
+A plugin to help manage its own capabilities, tasks, and context during conversations. ## Capabilities
+- Self-task management
+- Context preservation
+- Information organization
+- Conversation continuity
+- Skill coordination ## Commands
+- /:status - Check current status and capabilities
+- /:tasks - View current tasks and objectives
+- /:context - Summarize current context
+- /:skills - List available skills
+- /:plugins - List active plugins ## Usage
+This plugin helps maintain better organization and continuity during complex conversations and multi-step tasks. ## Configuration
+The plugin operates automatically to maintain context and task management during conversations.

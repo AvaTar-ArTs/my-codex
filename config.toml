@@ -1,0 +1,169 @@
+approvals_reviewer = "user"
+model = "gpt-5.4-mini"
+model_reasoning_effort = "medium"
+personality = "friendly"
+suppress_unstable_features_warning = true
+
+[features]
+codex_hooks = true
+external_migration = true
+goals = true
+hooks = true
+memories = true
+terminal_resize_reflow = true
+
+[hooks.state."/Users/steven/.codex/hooks.json:post_tool_use:0:0"]
+enabled = false
+trusted_hash = "sha256:4eb6f2bad9ffdd2f5aed8923b1e759b85b69e3cbfabea35611e994ac1a44acc9"
+
+[hooks.state."/Users/steven/.codex/hooks.json:pre_tool_use:0:0"]
+enabled = false
+trusted_hash = "sha256:3e73450e30237e296be016201c152c98ba95088d3323990c57e57a90c60f211a"
+
+[hooks.state."/Users/steven/.codex/hooks.json:stop:0:0"]
+enabled = false
+trusted_hash = "sha256:b850dcb6d7ebc0b1fe1dac7df65bfaac0a95e2268aef7cb033300f016d5181ba"
+
+[model_providers.ollama-launch]
+base_url = "http://127.0.0.1:11434/v1/"
+name = "Ollama"
+
+[notice]
+hide_full_access_warning = true
+
+[notice.external_config_migration_prompts]
+home_last_prompted_at = 1778453930
+
+[notice.model_migrations]
+"gpt-5.2" = "gpt-5.4"
+"gpt-5.3-codex" = "gpt-5.4"
+
+[profiles.ollama-launch]
+forced_login_method = "api"
+model = "gpt-5.2-codex"
+model_provider = "ollama-launch"
+model_reasoning_effort = "medium"
+openai_base_url = "http://127.0.0.1:11434/v1/"
+
+[profiles.ollama-launch.features]
+guardian_approval = false
+js_repl = false
+prevent_idle_sleep = false
+
+[projects."/"]
+trust_level = "untrusted"
+
+[projects."/Users/steven"]
+trust_level = "trusted"
+
+[projects."/Users/steven/.qwen"]
+trust_level = "trusted"
+
+[projects."/Users/steven/Movies/pr0n"]
+trust_level = "trusted"
+
+[projects."/Users/steven/PYTHON_MARKETPLACE_MASTER"]
+trust_level = "trusted"
+
+[projects."/Users/steven/PYTHON_MARKETPLACE_MASTER/DeepTutor-main"]
+trust_level = "trusted"
+
+[projects."/Users/steven/avatararts-email"]
+trust_level = "trusted"
+
+[projects."/Users/steven/diGiTaLdiVe"]
+trust_level = "trusted"
+
+[projects."/Users/steven/dr-adu"]
+trust_level = "trusted"
+
+[projects."/Users/steven/iterm2"]
+trust_level = "trusted"
+
+[projects."/Users/steven/my-supremepowers"]
+trust_level = "trusted"
+
+[projects."/Users/steven/p-market"]
+trust_level = "trusted"
+
+[projects."/Users/steven/pythons"]
+trust_level = "trusted"
+
+[projects."/Users/steven/scripts"]
+trust_level = "trusted"
+
+[projects."/Volumes/DeVonDaTa/gDrive/glass-wrap-3000"]
+trust_level = "trusted"
+
+[projects."/Volumes/PR0NCHO"]
+trust_level = "trusted"
+
+[projects."/Volumes/SiTed"]
+trust_level = "trusted"
+
+[projects."/Volumes/macBaks/diVinePyTHon"]
+trust_level = "trusted"
+
+[projects."/Users"]
+trust_level = "trusted"
+
+[projects."/Users/steven/.codex"]
+trust_level = "trusted"
+
+[[skills.config]]
+enabled = false
+name = "canva:canva-branded-presentation"
+
+[[skills.config]]
+enabled = false
+name = "google-drive:google-slides"
+
+[[skills.config]]
+enabled = false
+path = "/Users/steven/.codex/skills/skill-porter/examples/before-after/api-connector-converted/SKILL.md"
+
+[[skills.config]]
+enabled = false
+path = "/Users/steven/.codex/skills/devtu-fix-tool/SKILL.md"
+
+[[skills.config]]
+enabled = false
+path = "/Users/steven/.codex/skills/devtu-optimize-descriptions/SKILL.md"
+
+[[skills.config]]
+enabled = false
+path = "/Users/steven/.codex/skills/devtu-optimize-skills/SKILL.md"
+
+[[skills.config]]
+enabled = false
+path = "/Users/steven/.codex/skills/random-demo/SKILL.md"
+
+[[skills.config]]
+enabled = false
+path = "/Users/steven/.codex/skills/setup-tooluniverse/SKILL.md"
+
+[[skills.config]]
+enabled = false
+path = "/Users/steven/.codex/skills/skill-porter/SKILL.md"
+
+[[skills.config]]
+enabled = false
+path = "/Users/steven/.codex/skills/tooluniverse/SKILL.md"
+
+[[skills.config]]
+enabled = false
+path = "/Users/steven/.codex/skills/tooluniverse-clinical-trial-design/SKILL.md"
+
+[[skills.config]]
+enabled = false
+path = "/Users/steven/.codex/skills/tooluniverse-sequence-retrieval/SKILL.md"
+
+[tui]
+terminal_title = [
+    "activity",
+    "current-dir",
+    "app-name",
+]
+
+[tui.model_availability_nux]
+"gpt-5.5" = 4

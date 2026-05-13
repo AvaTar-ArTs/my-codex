@@ -1,0 +1,15 @@
+# Import Exclusions Date: 2026-04-19 These paths were deliberately excluded from direct Codex import. ## Excluded Runtime And State - `/Users/steven/.codex/.git`
+- `/Users/steven/.codex/.history`
+- `/Users/steven/.codex/archive`
+- `/Users/steven/.codex/debug`
+- `/Users/steven/.codex/projects`
+- `/Users/steven/.codex/session-reports`
+- `/Users/steven/.codex/tmp`
+- `/Users/steven/.codex/todos`
+- conversation databases and generated indexes Reason: these are git internals, logs, session state, project histories, generated reports, or task state. They can contain sensitive prompts, local paths, and transient data. They are not reusable Codex capabilities. ## Excluded Credentials And Identity Files - `/Users/steven/.codex/.env`
+- `/Users/steven/.codex/google_accounts.json`
+- `/Users/steven/.codex/oauth_creds.json`
+- `/Users/steven/.codex/installation_id`
+- `/Users/steven/.codex/settings.json`
+- `/Users/steven/.codex/tip_history.json` Reason: these are credentials, identity, runtime settings, or local state. They should not be copied into Codex as capability material. ## Excluded Or Quarantined Hook Behavior Hook material was copied only as reference under: - `/Users/steven/.codex/integration-reference/hook-references`
+- `/Users/steven/.codex/integration-reference/integrations` No hook was enabled in Codex. ## Imported With Caution Some imported skills and docs describe credentials as examples, such as Discord, Telegram, Sora, ToolUniverse, MCP, and plugin development material. Those references are documentation only unless the user explicitly asks to configure a service.

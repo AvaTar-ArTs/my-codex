@@ -1,0 +1,40 @@
+---
+description: Use this rule when deciding where a behavior lives, what should be treated as canonical, and how to avoid mixing live Codex runtime with upstream source material or reference layers.
+globs: "**/docs/**/*.md","**/Guides/**/*.md","**/skills/**/*.md","**/agents/*.toml","**/commands/*.md","**/rules/*.mdc"
+alwaysApply: false
+---
+
+# Ecosystem authority
+
+Use the live `.codex` surface as the active runtime, and treat `my-supremepowers` as the upstream source tree for capability and workflow ideas that should be adapted deliberately.
+
+## Authority ladder
+
+1. **Live runtime**: `~/.codex/skills/`, `~/.codex/agents/`, `~/.codex/commands/`, `~/.codex/hooks/`, `~/.codex/scripts/`, `~/.codex/docs/`, `~/.codex/rules/`
+2. **Upstream source**: `/Users/steven/my-supremepowers`
+3. **Adjacent ecosystems**: `~/.claude`, `~/.cursor`, `~/.gemini`, `~/.qwen`
+4. **Reference / archive / cache**: imported snapshots, exports, manifests, backup trees, debug dumps, session logs, and generated inventories
+
+## Editing rule
+
+- Author live Codex behavior in `.codex` first.
+- Borrow better logic from `my-supremepowers` when it improves routing, workflow shape, or governance.
+- Do not copy runtime/state/credential material into live docs.
+- Keep reference trees reference-only unless a file has been explicitly promoted.
+
+## What to preserve
+
+- Trigger logic
+- Workflow order
+- Canonical naming
+- Safety and trust boundaries
+- Loader rules
+
+## What to translate
+
+- Host-specific file paths
+- Tool invocation syntax
+- Command wrappers
+- Symlink or packaging differences
+- Host-specific runtime labels
+

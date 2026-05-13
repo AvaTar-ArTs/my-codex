@@ -1,0 +1,27 @@
+---
+description: When propagating skills, rules, workflows, or docs between code agents (Supremepower, Qwen, Codex, Cursor, Gemini), generate from the upstream source and never remove originals. Use this for content-level translation, not runtime-state migration.
+globs: "**/skills/**/*.md","**/docs/**/*.md","**/Guides/**/*.md","**/rules/*.mdc","**/plans/*supremepower*","**/scripts/generate*.py"
+alwaysApply: false
+---
+
+# Cross-agent integration
+
+When the user asks to propagate skills, rules, workflows, or docs to **other code agents** (e.g. `~/.supremepower`, `~/.qwen`, `~/.codex`, `~/.cursor`, `~/.gemini`) or to design "source tree → other agent" flows:
+
+1. **Upstream source is read-only.** For this workspace, prefer `/Users/steven/my-supremepowers` as the source of behavior, governance, and workflow patterns.
+2. **Generate, never remove.** Produce adapted output in the target; do not delete or overwrite originals in the upstream source.
+3. **Translate, don't mirror blindly.** Preserve the contract, trigger, and workflow order; adapt paths, names, and host conventions deliberately.
+4. **Promote only validated improvements.** Compare content before copying; never promote cache, logs, credentials, or session dumps.
+5. **Document the bridge.** If a translation matters, record which source file informed which target file.
+6. **Invoke:** use the relevant propagation or adaptation skill for the full pattern and `cursor-integration` when the path crosses hosts.
+
+Existing generator examples should be treated as adapters, not canon. If a generator exists for a given host, use it only after validating the source content and the target's native file shape.
+
+## Practical pattern
+
+1. Read the upstream file.
+2. Identify the stable behavior or workflow.
+3. Strip host-specific noise.
+4. Write the adapted target file.
+5. Verify naming, triggers, and links.
+6. Keep the source tree intact.

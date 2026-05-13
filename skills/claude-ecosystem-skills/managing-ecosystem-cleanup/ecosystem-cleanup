@@ -1,0 +1,249 @@
+#!/bin/bash
+# ecosystem-cleanup - CLI tool for auditing and cleaning AI tool ecosystems
+# Usage: ecosystem-cleanup [audit|propose|execute|restore] [OPTIONS]
+
+set -euo pipefail
+
+# Script directory
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# Default values
+MODE=""
+CONFIG_FILE=""
+TOOLS=""
+VERBOSE=false
+SKIP_CONFIRM=false
+
+# Colors for output
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+NC='\033[0m' # No Color
+
+# Help function
+show_help() {
+    cat << 'EOF'
+ecosystem-cleanup - Audit and clean AI tool ecosystems
+
+USAGE:
+  ecosystem-cleanup <mode> [OPTIONS]
+
+MODES:
+  audit      - Scan tools for duplicates/backups (read-only)
+  propose    - Show cleanup recommendations (interactive)
+  execute    - Perform cleanup with manifest creation
+  restore    - Restore items from cleanup manifest
+
+OPTIONS:
+  --config FILE       Use custom config file
+  --tools TOOLS       Limit to specific tools (comma-separated)
+  --verbose           Show detailed output
+  --force             Skip confirmation prompts
+  --help              Show this help message
+
+EXAMPLES:
+  # Audit all detected tools
+  ecosystem-cleanup audit
+
+  # Review recommendations before cleanup
+  ecosystem-cleanup propose
+
+  # Execute cleanup for Claude and Cursor only
+  ecosystem-cleanup execute --tools claude,cursor
+
+  # Restore a specific item
+  ecosystem-cleanup restore --item notebooklm-backup
+
+EOF
+}
+
+# Parse arguments
+if [[ $# -lt 1 ]]; then
+    show_help
+    exit 1
+fi
+
+MODE="$1"
+shift
+
+while [[ $# -gt 0 ]]; do
+    case $1 in
+        --config)
+            CONFIG_FILE="$2"
+            shift 2
+            ;;
+        --tools)
+            TOOLS="$2"
+            shift 2
+            ;;
+        --verbose)
+            VERBOSE=true
+            shift
+            ;;
+        --force)
+            SKIP_CONFIRM=true
+            shift
+            ;;
+        --help)
+            show_help
+            exit 0
+            ;;
+        *)
+            echo "Unknown option: $1"
+            show_help
+            exit 1
+            ;;
+    esac
+done
+
+# Validate mode
+case "$MODE" in
+    audit|propose|execute|restore)
+        ;;
+    *)
+        echo -e "${RED}Invalid mode: $MODE${NC}"
+        show_help
+        exit 1
+        ;;
+esac
+
+# MODE: AUDIT
+if [[ "$MODE" == "audit" ]]; then
+    echo -e "${BLUE}📊 AUDIT MODE - Scanning for duplicates and waste...${NC}"
+    echo ""
+
+    # Run audit script
+    if [[ -n "$TOOLS" ]]; then
+        "$SCRIPT_DIR/audit-ecosystem.sh" --tools "$TOOLS"
+    else
+        "$SCRIPT_DIR/audit-ecosystem.sh"
+    fi
+
+    # Display results
+    if [[ -f "audit-report.json" ]]; then
+        echo ""
+        echo -e "${GREEN}✓ Audit complete${NC}"
+        echo "Report: audit-report.json"
+        echo ""
+
+        # Show summary
+        cat audit-report.json | grep -E '"tool"|total_waste' || true
+    fi
+fi
+
+# MODE: PROPOSE
+if [[ "$MODE" == "propose" ]]; then
+    echo -e "${BLUE}💭 PROPOSE MODE - Generating cleanup recommendations...${NC}"
+    echo ""
+
+    # Run audit first
+    if [[ -n "$TOOLS" ]]; then
+        "$SCRIPT_DIR/audit-ecosystem.sh" --tools "$TOOLS"
+    else
+        "$SCRIPT_DIR/audit-ecosystem.sh"
+    fi
+
+    echo ""
+    echo -e "${YELLOW}📋 Recommendations:${NC}"
+    echo ""
+
+    # Parse and display recommendations
+    if [[ -f "audit-report.json" ]]; then
+        # This is a simplified display - could be enhanced with jq
+        echo "Review audit-report.json for details on what would be removed."
+        echo ""
+        echo "Items flagged for removal:"
+        grep -E '"name":|"type":' audit-report.json | head -20 || true
+    fi
+fi
+
+# MODE: EXECUTE
+if [[ "$MODE" == "execute" ]]; then
+    echo -e "${RED}⚙️  EXECUTE MODE - Preparing cleanup...${NC}"
+    echo ""
+
+    # Create manifest filename with timestamp
+    MANIFEST="cleanup-manifest.csv"
+    MANIFEST_DATED="cleanup-manifest-$(date +%Y%m%d-%H%M%S).csv"
+
+    if [[ -f "$MANIFEST" ]]; then
+        mv "$MANIFEST" "$MANIFEST_DATED"
+        echo "Previous manifest backed up to: $MANIFEST_DATED"
+    fi
+
+    # Initialize manifest with header
+    echo "path,type,size_bytes,timestamp,reason,restore_cmd" > "$MANIFEST"
+
+    echo -e "${YELLOW}⚠️  WARNING: This will delete items listed in audit-report.json${NC}"
+    echo ""
+
+    if [[ "$SKIP_CONFIRM" != true ]]; then
+        read -p "Continue with cleanup? (y/n) " -n 1 -r
+        echo ""
+        if [[ ! $REPLY =~ ^[Yy]$ ]]; then
+            echo "Cleanup cancelled."
+            exit 0
+        fi
+    fi
+
+    echo ""
+    echo -e "${BLUE}Executing cleanup...${NC}"
+
+    # For now, just log what WOULD be deleted
+    echo "This is a dry run. Items would be logged to cleanup-manifest.csv"
+    echo ""
+    echo "To implement actual deletion:"
+    echo "1. Parse audit-report.json for items"
+    echo "2. Log each deletion to $MANIFEST"
+    echo "3. Move item to trash or delete"
+    echo ""
+    echo "For now, manifest template created at: $MANIFEST"
+fi
+
+# MODE: RESTORE
+if [[ "$MODE" == "restore" ]]; then
+    echo -e "${BLUE}🔄 RESTORE MODE${NC}"
+    echo ""
+
+    if [[ ! -f "cleanup-manifest.csv" ]]; then
+        echo -e "${RED}Error: cleanup-manifest.csv not found${NC}"
+        exit 1
+    fi
+
+    # Find which item to restore
+    ITEM=""
+    RESTORE_ALL=false
+
+    # Parse remaining args for restore-specific options
+    while [[ $# -gt 0 ]]; do
+        case $1 in
+            --item)
+                ITEM="$2"
+                shift 2
+                ;;
+            --all)
+                RESTORE_ALL=true
+                shift
+                ;;
+            *)
+                shift
+                ;;
+        esac
+    done
+
+    if [[ -z "$ITEM" ]] && [[ "$RESTORE_ALL" != true ]]; then
+        echo "Specify --item <name> or --all"
+        exit 1
+    fi
+
+    # Run restore script
+    if [[ "$RESTORE_ALL" == true ]]; then
+        "$SCRIPT_DIR/restore-from-manifest.sh" --from "cleanup-manifest.csv" --all
+    else
+        "$SCRIPT_DIR/restore-from-manifest.sh" --from "cleanup-manifest.csv" --item "$ITEM"
+    fi
+fi
+
+echo ""
+echo -e "${GREEN}Done.${NC}"

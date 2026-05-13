@@ -1,0 +1,15 @@
+# Summary
+
+- [Home](README.md)
+- [Intro](intro/README.md)
+- [Details](details/README.md)
+  - [Workflow](details/workflow/README.md)
+  - [Lineage](details/lineage/README.md)
+- [Atlas](atlas/README.md)
+  - [Control Plane](atlas/sections/control-plane.md)
+  - [Governance And Layers](atlas/sections/governance.md)
+  - [Reference Surfaces](atlas/sections/reference.md)
+  - [State And Provenance](atlas/sections/state.md)
+  - [Artifacts And Inventories](atlas/sections/artifacts.md)
+  - [Top-Level Files](atlas/sections/top-level-files.md)
+  - [Surface Catalog](atlas/surfaces/README.md)

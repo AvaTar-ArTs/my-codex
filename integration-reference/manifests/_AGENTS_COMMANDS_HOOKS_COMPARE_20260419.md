@@ -1,0 +1,95 @@
+# Agents, Commands, Hooks, and Style Slice Compare - 2026-04-19 ## Scope Reviewed these source areas for Codex adaptation: - `/Users/steven/.codex/agents`
+- `/Users/steven/.codex/code-review`
+- `/Users/steven/.codex/coderabbit`
+- `/Users/steven/.codex/commands`
+- `/Users/steven/.codex/commit-commands`
+- `/Users/steven/.codex/docs`
+- `/Users/steven/.codex/explanatory-output-style`
+- `/Users/steven/.codex/hookify`
+- `/Users/steven/.codex/insights`
+- `/Users/steven/.codex/integrations`
+- `/Users/steven/.codex/learning-output-style`
+- `/Users/steven/.codex/new-hooks-system` Codex staging status: content has already been staged under `/Users/steven/.codex/integration-reference`, with layout adjustments: - Agents: `agents/`
+- Code review plugin refs: `code-review/`
+- CodeRabbit plugin refs: `coderabbit/`
+- Slash command refs: `commands/`
+- Commit command refs: `commit-commands/`
+- Docs, excluding heavy exports: `docs/`
+- Output styles: `styles/`
+- Hook systems: `hook-references/`
+- Insights: `insights/`
+- Supremepower integration: `integrations/supremepower/` ## Important Exclusions `/Users/steven/.codex/docs/exports` is intentionally not imported. It is generated state, not source material, and is large: - `home_file_inventory.json`: 50M
+- `home_file_inventory.db`: 54M
+- `macbaks_file_inventory.json`: 106M
+- `macbaks_file_inventory.db`: 128M The export set should remain out of active Codex context. If needed, it can be handled as a separate archive/data-source task. The reviewed source slice contains `.DS_Store` files. These are metadata noise and should not be imported or treated as capability material. ## Agent Findings agents divide into three useful classes. ### Codex-Adaptation Candidates These have general reusable agent logic worth adapting into Codex reference docs, skills, or future agent prompts: - `system-architect`
+- `backend-architect`
+- `frontend-architect`
+- `api-specialist`
+- `database-specialist`
+- `devops-engineer`
+- `python-expert`
+- `javascript-expert`
+- `performance-engineer`
+- `security-engineer`
+- `testing-specialist`
+- `technical-writer`
+- `code-reviewer`
+- `ecosystem-analyzer`
+- `filesystem-inventory`
+- `path-list-analyzer`
+- `tree-explorer`
+- `context-handoff-compiler`
+- `content-consolidator`
+- `content-organizer` Best integration path: preserve these as reference agent blueprints first, then selectively convert recurring workflows into Codex skills. Do not register them as active subagents until their assumptions about tools, autonomy, and handoff format are checked. ### Needs Normalization Before Use These are useful but inconsistent with the frontmatter-backed agent pattern: - `context-management/agent.md`
+- `documentation/agent.md`
+- `ecosystem-learning/agent.md`
+- `ecosystem-synergy/agent.md`
+- `ice-tracker-assistant/agent.md`
+- `integrated-evolution/agent.md`
+- `self-evolution/agent.md`
+- `task-management/agent.md` Issue: they are plain markdown or project-specific narratives rather than normalized agent definitions. They should be converted to explicit purpose, trigger conditions, allowed tools, boundaries, and expected output before any active use. ### Reference Only These are domain, business, or project-specific and should stay as source material unless the user asks for that exact domain: - `ai-music-video-creator`
+- `ai-workflow-manager`
+- `ai-xeo`
+- `avatararts-organizer`
+- `bots`
+- `documentation-manager`
+- `knowledge-automation-strategist`
+- `notebooklm-enhancement-advisor`
+- `project-launch-manager`
+- `revenue-optimizer`
+- `seo-keyword-analyst`
+- `system-analyzer`
+- `xeo-strategist`
+- `ice-tracker-assistant`
+- `self-evolution-plan`
+- `REGISTRY.md`
+- `SUBAGENTS_GUIDE.md`
+- `SUBAGENT_QUICK_REFERENCE.md`
+- `git-ai-agent.sh` These are still useful for ideas, naming, and workflow patterns, but they should not be part of Codex's active skill surface by default. ## Command Findings ### Superpowers Commands `/Users/steven/.codex/commands` contains: - `brainstorm.md`
+- `execute-plan.md`
+- `write-plan.md` These mostly invoke Supremepower skills and disable normal model invocation. Since Codex already has imported `superpowers-*` skills, these commands are redundant as active commands. Keep as reference only. ### Code Review Command `/Users/steven/.codex/code-review` contains a PR review workflow that assumes Claude-style subagents, model choices, GitHub CLI behavior, and direct PR comments. Decision: reference only for now. Reason: it has useful review process structure, but direct posting and model/subagent assumptions are not Codex-ready. If adapted, it should become a safe Codex review recipe that defaults to local diff analysis and only posts to GitHub after explicit user request. ### CodeRabbit Command `/Users/steven/.codex/coderabbit` wraps the CodeRabbit CLI: - checks whether `coderabbit` exists
+- checks auth with `coderabbit login status`
+- runs `coderabbit review --plain -t <type>` Decision: good candidate for a future opt-in recipe or skill. Guardrails needed: - Require explicit user request before running external review tools.
+- Surface auth failures cleanly.
+- Avoid assuming PR state unless the repository context confirms it. ### Commit Commands `/Users/steven/.codex/commit-commands` contains high side-effect workflows: - `commit.md`
+- `commit-push-pr.md`
+- `clean_gone.md` Decision: reference only. Reason: they stage files, commit, push, create PRs, delete branches, and force-remove worktrees. These conflict with Codex's safer git behavior unless translated into stepwise, confirm-before-side-effect workflows. ## Hook Findings ### Hookify `/Users/steven/.codex/hookify` is the strongest hook reference. It includes event handlers for: - `PreToolUse`
+- `PostToolUse`
+- `Stop`
+- `UserPromptSubmit` Decision: adapt as a reference rules engine, not as enabled hooks. Codex adaptation needs: - Replace `${CLAUDE_PLUGIN_ROOT}` assumptions.
+- Translate Claude hook event payloads to Codex hook payloads.
+- Audit every blocking rule before activation.
+- Add dry-run logging before any enforcement behavior. ### New Hooks System `/Users/steven/.codex/new-hooks-system` contains a small functioning example: - `SessionStart`
+- `PreToolUse` for Bash/Shell
+- `PostToolUse` for Bash/Shell
+- smoke-test script Decision: keep as the canonical hook smoke-test reference. It is more useful as a compatibility lab than as active runtime logic. ### Output Style Hooks `explanatory-output-style` and `learning-output-style` use `SessionStart` hooks to inject style behavior. Decision: import as style references only. Reason: Codex already has higher-level response style instructions. These are useful as pattern libraries for explanatory or teaching modes, but they should not install session-start hooks without explicit user approval. ### Supremepower Hooks `integrations/supremepower/hooks` uses a `SessionStart` wrapper to load skill context. Decision: reference only. Reason: the actual useful behavior is already represented by active imported skills. Enabling the hook directly would duplicate startup/context loading behavior and may add noise. ## Insights `/Users/steven/.codex/insights` contains generated HTML reports. These are useful examples of report shape and historical ecosystem analysis, but not active capabilities. Decision: reference/archive. Do not add to active skill or command surface. ## Integration Findings `/Users/steven/.codex/integrations/supremepower` is the upstream source for many imported `superpowers-*` skills. Current Codex status: - Active imported skill surface exists under `/Users/steven/.codex/skills/superpowers-*`.
+- Original integration is staged as reference under `/Users/steven/.codex/integration-reference/integrations/supremepower`. Decision: keep staged integration as provenance and test reference. Do not separately enable its hooks or command wrappers. ## Recommended Next Actions 1. Create a normalized Codex agent registry from the reusable agents.
+2. Keep hook systems disabled until event payload compatibility is audited.
+3. Convert CodeRabbit review into an opt-in Codex recipe only if the user wants external PR review tooling.
+4. Keep commit commands reference-only unless rewritten into explicit confirmation workflows.
+5. Keep `docs/exports` out of Codex context and treat it as generated archive data.
+6. After agent registry normalization, decide which agent blueprints deserve conversion into first-class Codex skills. ## Bottom Line The strongest material in this slice is the agent library and hook design work. The safest integration path is: - agents become normalized blueprints,
+- hooks remain compatibility references,
+- command wrappers remain recipes,
+- generated exports stay excluded,
+- Supremepower remains active through imported skills rather than duplicated hooks.

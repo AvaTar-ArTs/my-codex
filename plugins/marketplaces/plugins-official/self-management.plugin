@@ -1,0 +1,24 @@
+# Codex Self-Management Plugin
+
+## Description
+A plugin to help Codex manage its own capabilities, tasks, and context during conversations.
+
+## Capabilities
+- Self-task management
+- Context preservation
+- Information organization
+- Conversation continuity
+- Skill coordination
+
+## Commands
+- /codex:status - Check current status and capabilities
+- /codex:tasks - View current tasks and objectives
+- /codex:context - Summarize current context
+- /codex:skills - List available skills
+- /codex:plugins - List active plugins
+
+## Usage
+This plugin helps Codex maintain better organization and continuity during complex conversations and multi-step tasks.
+
+## Configuration
+The plugin operates automatically to maintain context and task management during conversations.

@@ -1,0 +1,6 @@
+# Version of the agent configuration standard
+version = "1.0" [commands.review]
+available_tools = [ "Terminal" ]
+instructions = "analyze review understand the overall meaningj and content rescan improe and evolve"
+mcpServers = "{}"
+preferredModel = "gpt-5.1"

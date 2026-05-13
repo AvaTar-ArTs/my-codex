@@ -1,0 +1,6 @@
+name: workspace-ecosystem-audit
+version: 0.1.0
+interface:
+  display_name: Workspace Ecosystem Audit
+  short_description: Deep-inventory and semantic review for local AI/agent stacks (.claude, .codex, .cursor, .gemini, .grok, .qodo, .qwen).
+  default_prompt: "Audit local agent ecosystems: index files, summarize purpose, flag risks, and propose cleanups."

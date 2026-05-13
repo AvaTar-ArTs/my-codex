@@ -1,0 +1,34 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "command": "/Users/steven/.git-ai/bin/git-ai checkpoint codex --hook-input stdin",
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "command": "/Users/steven/.git-ai/bin/git-ai checkpoint codex --hook-input stdin",
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "command": "/Users/steven/.git-ai/bin/git-ai checkpoint codex --hook-input stdin",
+            "type": "command"
+          }
+        ]
+      }
+    ]
+  }
+}
