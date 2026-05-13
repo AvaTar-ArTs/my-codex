@@ -1,55 +1,68 @@
-# OS generated files
+# Ignore IDE/editor specific files
+.vscode/
+.idea/
+*.iml
+*.DS_Store
+
+# Ignore Node.js dependencies and build outputs
+node_modules/
+dist/
+build/
+.env
+.env.*
+*.local
+
+# Ignore Python build artifacts and caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+
+# Ignore OS-specific files
 .DS_Store
 Thumbs.db
 
-# IDE/Editor configuration files
-.vscode/
-.idea/
+# Ignore secrets and sensitive data (explicitly)
+# Add any specific files or patterns related to secrets here if known
+# For example:
+# secrets.json
+# *.pem
+# *.key
+# *.cert
+# /path/to/sensitive/data/
+agent-reference/b2703e21-a285-4537-82fa-2190f83188da.toml
+docs/model-providers-free-and-byok.md
+integration-reference/agent-reference/b2703e21-a285-4537-82fa-2190f83188da.toml
+integration-reference/docs/model-providers-free-and-byok.md
+skills/.system/imagegen/scripts/remove_chroma_key.py
+skills/.system/skill-creator/SKILL.md
+skills/.system/skill-creator/scripts/generate_openai_yaml.py
+skills/.system/skill-creator/scripts/init_skill.py
+skills/setup-tooluniverse/EXAMPLES.md
+skills/setup-tooluniverse/MCP_CONFIG.md
+skills/setup-tooluniverse/SKILL.md
+skills/setup-tooluniverse/scripts/list_tool_categories.py
+skills/tooluniverse-clinical-trial-design/.env.template
+skills/tooluniverse-clinical-trial-design/EXAMPLES.md
 
-# Log files
+# Ignore logs
 *.log
-log/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+logs/
 
-# Temporary files and directories
+# Ignore temporary files
+*~
 *.tmp
-tmp/
-.tmp/
-
-# Cache directories
-cache/
-models_cache.json
-
-# Database files
-*.sqlite
-*.sqlite-shm
-*.sqlite-wal
-
-# Backup files
-*.bak
 *.swp
-config.toml.backup-*
-
-# Session and history data
-sessions/
-history.jsonl
-external_agent_session_imports.json
-
-# Authentication and sensitive configuration
-auth.json
-.personality_migration
-installation_id
-
-# Large generated files or data dumps
-*.csv
-all_scan.csv
-enriched-integration.csv
-integration-all_scan.csv
-
-# Ignored directories from previous steps
-archives/
-.tmp/plugins/
-memories/
-vendor_imports/skills/
-
-# Other potentially ignored directories
-shell_snapshots/
+*.bak
+*#
