@@ -1,0 +1,20 @@
+.gitignore
+  s_a65ada5497be63::t_2e03f5e3893716 41-54
+  s_a65ada5497be63::t_cbb8627339bfa9 1,4-5,7-13,15-27,29-31,33-40,56-61,63-68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.6",
+  "base_commit_sha": "8b55ac5ef41ca06992b3dbd17f78477d8f38c8e1",
+  "prompts": {},
+  "sessions": {
+    "s_a65ada5497be63": {
+      "agent_id": {
+        "tool": "gemini",
+        "id": "4a781d57-a07b-46d9-abaa-35e1b352123a",
+        "model": "gemini-2.5-flash-lite"
+      },
+      "human_author": "steven <steven@newCho.local>"
+    }
+  }
+}
